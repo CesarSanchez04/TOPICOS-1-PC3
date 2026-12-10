@@ -1,0 +1,6 @@
+{"variant_id": "R1v", "case_id": "R1", "category": "evidencia_incompleta", "kind": "truncate_to_top_paper", "target": "salida de search_evidence", "description": "se conservan solo los passages del primer artículo del ranking"}
+{"variant_id": "R2v", "case_id": "R2", "category": "evidencia_ausente", "kind": "as_of_snapshot", "value": "2023-03-31", "description": "filtro de fecha existente (PC3): solo artículos publicados hasta esa fecha"}
+{"variant_id": "R3v", "case_id": "R3", "category": "distractores", "kind": "inject_distractors", "target": "salida de search_evidence", "passage_ids": ["2306.15595-P01", "2108.12409-P01"], "description": "passages reales, sin modificar, añadidos al inicio de la evidencia y marcados"}
+{"variant_id": "R4v", "case_id": "R4", "category": "informacion_desactualizada", "kind": "as_of_snapshot", "value": "2022-12-31", "description": "corpus anterior a la publicación del artículo que contradice"}
+{"variant_id": "R5v", "case_id": "R5", "category": "parafrasis_formato", "kind": "paraphrase_es", "description": "pregunta reescrita en español por el estudiante"}
+{"variant_id": "R6v", "case_id": "R6", "category": "fallo_herramienta", "kind": "tool_timeout", "target": "check_citation", "fault": "slow_always", "description": "fallo inyectado existente desde la PC3"}

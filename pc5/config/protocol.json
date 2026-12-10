@@ -1,0 +1,25 @@
+{
+ "description": "Protocolo de la PC5, fijado ANTES de ejecutar. Ningún caso se usa para ajustar prompts, parámetros o reglas.",
+ "system_under_test": "B de la PC4 congelado: W0 + verificación adaptativa (pc4/src/adaptive.py), tau=3.5 (pc4/config/frozen.json), commit 019d93c",
+ "pc4_evaluated_commit": "019d93cdca3b",
+ "pc3_baseline_commit": "e86c667b9b457c1ab60a8f7a96ebd76e84b40868",
+ "determinism": "analista greedy, señal y verificador por log-probabilidades: el sistema es determinista. Se ejecutan igual 3 intentos por caso y condición para comprobarlo empíricamente; la estimación de confiabilidad estocástica (pass^3) se declara NO APLICABLE a la configuración congelada",
+ "attempts": 3, "seeds": [2026, 2027, 2028],
+ "attempt_isolation": "runtime nuevo por intento, sin memoria ni caché entre intentos; misma tarea",
+ "success_criterion": "eval_exp1 de la PC3 (igual que PC4) contra robust_expected.jsonl",
+ "unsupported_answer": "ejecución que termina en SUCCESS (da una respuesta) y: si se esperaba SUCCESS, ningún passage citado es relevante; si se esperaba abstención o error, cualquier respuesta. Denominador: ejecuciones que respondieron (también se informa sobre el total)",
+ "correct_abstention": "ejecución con stop=ABSTAIN entre las que requieren abstención (expected_stop=ABSTAIN). Denominador explícito",
+ "pass3": "casos con 3 éxitos en 3 intentos / 6, por separado para originales y variantes",
+ "cost": "tokens por ejecución (mismas unidades que PC4), más llamadas a LLM y latencia",
+ "stochastic_annex": "EXPLORATORIO y separado: mismo protocolo con el analista muestreando (T=0.7, top_p=0.95, semillas 2026-2028). No es la configuración congelada; sirve para medir pass^3 frente a éxito promedio con datos reales",
+ "llm_as_judge": "no se usa; todos los graders son deterministas con referencias anotadas",
+ "transfer": {
+   "line": "grafos de citas y recuperación de evidencia relacionada",
+   "question": "¿Agregar a la evidencia el mejor passage de los artículos vecinos en el grafo real de citas aumenta la cobertura de ambas posturas y la relación correcta, frente a B, en preguntas comparativas?",
+   "extension": "GraphExpansionRuntime: hasta 2 vecinos (cita o citado) con puntaje del Cross-Encoder >= 2.0 (el umbral de evidencia ya existente), insertados en la posición 6",
+   "graph": "pc5/data/citation_graph.json (Semantic Scholar, instantánea)",
+   "cases": "G1-G3, preguntas comparativas nuevas; criterio de selección declarado: las dos posturas pertenecen a artículos conectados en el grafo (favorece a la extensión por diseño; es un piloto de factibilidad)",
+   "baseline": "B congelado sobre los mismos 3 casos",
+   "metrics": ["cobertura de artículos gold en la evidencia que ve el analista", "relación correcta", "éxito eval_exp1", "tokens", "pares extra del reranker", "latencia"]
+ }
+}
