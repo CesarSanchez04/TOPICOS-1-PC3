@@ -1,0 +1,62 @@
+{
+ "executed_at": "2026-12-10T15:02:33+00:00",
+ "platform": "macOS-15.4.1-arm64-arm-64bit",
+ "python": "3.12.3",
+ "packages": {
+  "torch": "2.14.1",
+  "transformers": "5.21.0",
+  "sentence-transformers": "6.2.0",
+  "faiss-cpu": "1.15.1",
+  "rank-bm25": "0.2.2",
+  "pydantic": "2.14.1"
+ },
+ "baseline_commit": "e86c667b9b457c1ab60a8f7a96ebd76e84b40868",
+ "analyst": "Qwen/Qwen2.5-0.5B-Instruct",
+ "verifier": "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "dense": "intfloat/multilingual-e5-small",
+ "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+ "evidence_threshold": 2.0,
+ "limits": {
+  "max_steps": 8,
+  "max_tool_calls": 6,
+  "total_deadline_s": 180.0,
+  "timeout_per_tool_ms": [
+   [
+    "search_evidence",
+    5000
+   ],
+   [
+    "compare_evidence",
+    60000
+   ],
+   [
+    "check_citation",
+    400
+   ]
+  ],
+  "max_input_tokens": 1800,
+  "max_memory_tokens": 350,
+  "max_output_tokens_decision": 40,
+  "max_output_tokens_args": 32,
+  "max_output_tokens_id": 16,
+  "max_output_tokens_compare": 220,
+  "no_progress_window": 3,
+  "max_repeats": 2
+ },
+ "sha256": {
+  "pc4/data/dev_expected.jsonl": "ea1778366252f27559bcfa15e166085f33fd5b2c4eb0951b5ac753a00a5ff180",
+  "pc4/data/dev_tasks.jsonl": "2e3d344189ac1f992ca3cb72ad53b2d6d576b150aed76932690cedd8305724ae",
+  "pc4/data/test_expected.jsonl": "8e1d4993ecb014213b553bed23e1991111759f142e48a2efd79f20521e723f1b",
+  "pc4/data/test_tasks.jsonl": "350da8637465ee14896bd5d7e84ace8e4aa9f6f0c563c223253011133a5bf6de",
+  "pc4/config/experiment.json": "15e8a64ec0a883913c6bfc92b8caf4c16a65a225b86f549505a00577f169a159",
+  "pc4/config/frozen.json": "7fe1a6b60a99ee2fe91861422ad93ec5023613b20720d57ea50d96f7776af207",
+  "pc4/src/adaptive.py": "baa1b6049a150c6b3f823e9bb2bcf4195b22a932f87ccf3b7d7724c9b0852fba",
+  "src/controller.py": "3468aae5bf9885eb826d857302b326202624646b363befd501d74cd6475be306",
+  "src/workflow.py": "d7834c30d966f6ed94be6c94ec8771d6c7b4c9d46766453415d067f50327b5db",
+  "src/tools.py": "b5d39373bd4e85ccc57c47a6a28b16d5e6c7fe258721226419bea1c27df7579f",
+  "prompts/rag_system.txt": "e960d6783fa13b6dee20bc4ca0cab1fd500a17a0cb28c4ad18ed7a280557b97f",
+  "prompts/rag_user.txt": "41caa7e88d3ba7e58c78806105854051eb706c7714ee945941a5755748a9c6dc"
+ },
+ "phase": "posthoc",
+ "nota": "exploratorio; no se usó para ninguna decisión"
+}

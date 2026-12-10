@@ -11,8 +11,8 @@ Particiones (fijadas ANTES de ejecutar A o B en prueba):
 Las referencias (relación gold, passages relevantes, cita esperada) se guardan en archivos aparte
 (`*_expected.jsonl`) que el sistema NUNCA lee: solo los usa `evaluation` después de ejecutar.
 
-Origen de las referencias de desarrollo: la relación gold de D01-D06 la anotó el estudiante leyendo los
-abstracts del corpus (las consultas del parcial no tenían relación de referencia, solo qrels). Los passages
+Origen de las referencias de desarrollo: la relación gold de D01-D06 se anotó leyendo los abstracts del
+corpus (borrador con asistencia de IA, revisado por el estudiante; ver README §11) (las consultas del parcial no tenían relación de referencia, solo qrels). Los passages
 relevantes son los qrels del parcial. La validez de una cita sale de las fechas de arXiv.
 
 Uso:  python pc4/src/build_pc4_data.py
