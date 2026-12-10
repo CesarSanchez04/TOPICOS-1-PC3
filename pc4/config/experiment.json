@@ -1,0 +1,18 @@
+{
+ "description": "Configuración fijada ANTES de ejecutar la prueba. tau, C_ref se calculan solo con desarrollo y quedan en frozen.json.",
+ "baseline_commit": "e86c667b9b457c1ab60a8f7a96ebd76e84b40868",
+ "A": "W0 de la PC3: DeterministicWorkflow + run_task + ToolRuntime (src/), sin cambios",
+ "B": "A + AdaptiveVerificationRuntime (pc4/src/adaptive.py): si margen del analista < tau, el verificador Qwen 1.5B revisa la relación",
+ "variable_que_cambia": "política de verificación de la relación tras compare_evidence",
+ "constantes": ["corpus parcial-v1 (36 artículos, 135 passages, SHA-256 del parcial)", "recuperador condición C", "umbral de evidencia 2.0", "workflow W0", "controlador y Limits de la PC3", "analista Qwen2.5-0.5B greedy 220 tokens", "prompts rag_system/rag_user", "herramienta de citas", "tareas, fallos inyectados y criterio de éxito eval_exp1"],
+ "models": {"analyst": "Qwen/Qwen2.5-0.5B-Instruct", "verifier": "Qwen/Qwen2.5-1.5B-Instruct@989aa7980e4cf806f80c7fef2b1adb7bc71aa306", "decoding": "greedy; señal y verificador por decodificación restringida (log-prob de las 4 relaciones)"},
+ "success_criterion": "eval_exp1 de la PC3: si se espera SUCCESS -> stop_reason=SUCCESS, relación = gold, >=1 cita con qrel>=1 y cita verificada correcta (si aplica); si se espera otra terminación -> stop_reason en acceptable_stops (abstención correcta = éxito)",
+ "cost_primary": "tokens totales por tarea (entrada + salida de todas las llamadas a LLM, incluidas señal y verificación)",
+ "cost_secondary": ["llamadas a LLM por tarea", "latencia por tarea (CPU)"],
+ "C_ref_rule": "C_ref = costo medio (tokens/tarea) de A en desarrollo; se calcula en la fase dev y se congela en frozen.json",
+ "lambda": 0.1,
+ "lambda_meaning": "duplicar el costo de referencia equivale a perder 0.1 de tasa de éxito (1 de 10 tareas)",
+ "tau_grid": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 6.0],
+ "tau_rule": "se elige el tau de la malla con mayor U_lambda en desarrollo; en empate, el menor tau",
+ "limits": "Limits() de src/controller.py: max_steps=8, max_tool_calls=6, deadline 180 s, timeouts search 5 s / compare 60 s / citation 0.4 s"
+}

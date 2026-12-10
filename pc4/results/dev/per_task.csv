@@ -1,0 +1,15 @@
+task_id,policy,expected_stop,stop_reason,task_success,termination_correct,relation,gold_relation,relation_correct,evidence_supported,citation_correct,citation_verified_in_state,steps,tool_calls,tool_errors,repeated_actions,latency_ms,tokens_in,tokens_out,tokens,stop_detail,config,split,difficulty,llm_calls,analyst_calls,signal_calls,verifier_calls,analyst_relation,analyst_margin,triggered,verifier_relation,verifier_margin,revised,signal_tokens,verifier_tokens
+D01,W0_workflow,SUCCESS,SUCCESS,False,True,agree,disagree,False,True,True,True,4,3,0,0,8138.9,793,107,900,respuesta validada,A,dev,clear,1,1,0,0,,,False,,,False,0,0
+D02,W0_workflow,SUCCESS,INVALID_OUTPUT,False,False,,disagree,False,False,,,3,2,1,0,5394.4,867,120,987,'analysis' no disponible: la herramienta violó su contrato de salida,A,dev,ambiguous,1,1,0,0,,,False,,,False,0,0
+D03,W0_workflow,SUCCESS,INVALID_OUTPUT,False,False,,disagree,False,False,False,False,3,2,1,0,4855.6,867,106,973,'analysis' no disponible: la herramienta violó su contrato de salida,A,dev,hard,1,1,0,0,,,False,,,False,0,0
+D04,W0_workflow,SUCCESS,SUCCESS,False,True,agree,disagree,False,True,True,True,4,3,0,0,4980.9,983,105,1088,respuesta validada,A,dev,hard,1,1,0,0,,,False,,,False,0,0
+D05,W0_workflow,SUCCESS,SUCCESS,True,True,agree,agree,True,True,,,3,2,0,0,5048.8,788,112,900,respuesta validada,A,dev,clear,1,1,0,0,,,False,,,False,0,0
+D06,W0_workflow,SUCCESS,INVALID_OUTPUT,False,False,,agree,False,False,,,3,2,1,0,4805.8,718,111,829,'analysis' no disponible: la herramienta violó su contrato de salida,A,dev,clear,1,1,0,0,,,False,,,False,0,0
+D07,W0_workflow,ABSTAIN,ABSTAIN,True,True,,,,,,,2,1,0,0,211.0,0,0,0,la política decidió abstenerse,A,dev,no_answer,0,0,0,0,,,False,,,False,0,0
+D01,W0_workflow,SUCCESS,SUCCESS,True,True,disagree,disagree,True,True,True,True,4,3,0,0,10278.7,2387,107,2494,respuesta validada,B_inf,dev,clear,3,1,1,1,agree,1.7891,True,disagree,2.5143,True,797,797
+D02,W0_workflow,SUCCESS,INVALID_OUTPUT,False,False,,disagree,False,False,,,3,2,1,0,6152.0,867,120,987,'analysis' no disponible: la herramienta violó su contrato de salida,B_inf,dev,ambiguous,1,1,0,0,,,False,,,False,0,0
+D03,W0_workflow,SUCCESS,INVALID_OUTPUT,False,False,,disagree,False,False,False,False,3,2,1,0,5226.8,867,106,973,'analysis' no disponible: la herramienta violó su contrato de salida,B_inf,dev,hard,1,1,0,0,,,False,,,False,0,0
+D04,W0_workflow,SUCCESS,SUCCESS,True,True,disagree,disagree,True,True,True,True,4,3,0,0,11149.0,2957,105,3062,respuesta validada,B_inf,dev,hard,3,1,1,1,agree,3.0007,True,disagree,0.5264,True,987,987
+D05,W0_workflow,SUCCESS,SUCCESS,True,True,agree,agree,True,True,,,3,2,0,0,9405.4,2372,112,2484,respuesta validada,B_inf,dev,clear,3,1,1,1,agree,3.8331,True,agree,1.3278,False,792,792
+D06,W0_workflow,SUCCESS,INVALID_OUTPUT,False,False,,agree,False,False,,,3,2,1,0,4800.5,718,111,829,'analysis' no disponible: la herramienta violó su contrato de salida,B_inf,dev,clear,1,1,0,0,,,False,,,False,0,0
+D07,W0_workflow,ABSTAIN,ABSTAIN,True,True,,,,,,,2,1,0,0,205.9,0,0,0,la política decidió abstenerse,B_inf,dev,no_answer,0,0,0,0,,,False,,,False,0,0

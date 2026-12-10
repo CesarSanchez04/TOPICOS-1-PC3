@@ -1,0 +1,93 @@
+{
+ "tau": 3.5,
+ "C_ref_tokens": 811.0,
+ "lambda": 0.1,
+ "fixed_at": "2026-12-10T14:57:17+00:00",
+ "rule": "max utilidad en desarrollo con lambda predefinido; empate -> menor tau",
+ "dev_grid": [
+  {
+   "tau": 0.0,
+   "S": 0.2857,
+   "C": 1179.0,
+   "U": 0.1403,
+   "verificaciones": 0
+  },
+  {
+   "tau": 0.5,
+   "S": 0.2857,
+   "C": 1179.0,
+   "U": 0.1403,
+   "verificaciones": 0
+  },
+  {
+   "tau": 1.0,
+   "S": 0.2857,
+   "C": 1179.0,
+   "U": 0.1403,
+   "verificaciones": 0
+  },
+  {
+   "tau": 1.5,
+   "S": 0.2857,
+   "C": 1179.0,
+   "U": 0.1403,
+   "verificaciones": 0
+  },
+  {
+   "tau": 2.0,
+   "S": 0.4286,
+   "C": 1292.9,
+   "U": 0.2692,
+   "verificaciones": 1
+  },
+  {
+   "tau": 2.5,
+   "S": 0.4286,
+   "C": 1292.9,
+   "U": 0.2692,
+   "verificaciones": 1
+  },
+  {
+   "tau": 3.0,
+   "S": 0.4286,
+   "C": 1292.9,
+   "U": 0.2692,
+   "verificaciones": 1
+  },
+  {
+   "tau": 3.5,
+   "S": 0.5714,
+   "C": 1433.9,
+   "U": 0.3946,
+   "verificaciones": 2
+  },
+  {
+   "tau": 4.0,
+   "S": 0.5714,
+   "C": 1547.0,
+   "U": 0.3807,
+   "verificaciones": 3
+  },
+  {
+   "tau": 4.5,
+   "S": 0.5714,
+   "C": 1547.0,
+   "U": 0.3807,
+   "verificaciones": 3
+  },
+  {
+   "tau": 5.0,
+   "S": 0.5714,
+   "C": 1547.0,
+   "U": 0.3807,
+   "verificaciones": 3
+  },
+  {
+   "tau": 6.0,
+   "S": 0.5714,
+   "C": 1547.0,
+   "U": 0.3807,
+   "verificaciones": 3
+  }
+ ]
+}
