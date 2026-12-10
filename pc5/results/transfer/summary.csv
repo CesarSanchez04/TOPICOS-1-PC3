@@ -1,0 +1,3 @@
+config,exitos,cobertura_media,ambos_lados,relacion_correcta,tokens_media,latencia_ms_media,pares_reranker_extra
+B,1,0.6666666666666666,1,1,2644.0,10309.1,0.0
+B+grafo,1,0.6666666666666666,1,1,2765.6666666666665,11197.6,27.333333333333332

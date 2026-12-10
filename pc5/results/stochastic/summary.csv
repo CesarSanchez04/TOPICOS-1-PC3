@@ -1,0 +1,3 @@
+condicion,ejecuciones,casos,exitos,tasa_exito,pass3_casos,pass3,respondidas,sin_respaldo,tasa_sin_respaldo,requieren_abstencion,abstencion_correcta,tasa_abstencion_correcta,tokens_media,llm_calls_media,latencia_ms_media,casos_con_3_salidas_identicas
+original,18,6,3,0.1667,0,0.0,10,2,0.2,0,0,,1986.1,2.278,12831.2,0
+variant,18,6,2,0.1111,0,0.0,6,4,0.6667,6,0,0.0,1824.3,2.056,23944.6,1

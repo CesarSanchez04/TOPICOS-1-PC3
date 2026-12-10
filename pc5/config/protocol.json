@@ -1,7 +1,7 @@
 {
  "description": "Protocolo de la PC5, fijado ANTES de ejecutar. Ningún caso se usa para ajustar prompts, parámetros o reglas.",
  "system_under_test": "B de la PC4 congelado: W0 + verificación adaptativa (pc4/src/adaptive.py), tau=3.5 (pc4/config/frozen.json), commit 019d93c",
- "pc4_evaluated_commit": "019d93cdca3b",
+ "pc4_evaluated_commit": "019d93cef435",
  "pc3_baseline_commit": "e86c667b9b457c1ab60a8f7a96ebd76e84b40868",
  "determinism": "analista greedy, señal y verificador por log-probabilidades: el sistema es determinista. Se ejecutan igual 3 intentos por caso y condición para comprobarlo empíricamente; la estimación de confiabilidad estocástica (pass^3) se declara NO APLICABLE a la configuración congelada",
  "attempts": 3, "seeds": [2026, 2027, 2028],

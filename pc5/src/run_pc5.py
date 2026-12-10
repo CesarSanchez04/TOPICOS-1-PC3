@@ -79,7 +79,7 @@ def evaluate(r, exp, task, attempt, seed):
     return row
 
 
-def run_robust(system, analyst_override=None, label="robust"):
+def run_robust(system, analyst_override=None, label="robust", tau=None, seeds=None):
     import torch
     retr, analyst, verifier, pbid, raw = system
     gen = analyst_override or analyst
@@ -87,10 +87,11 @@ def run_robust(system, analyst_override=None, label="robust"):
     exp = {e["task_id"]: e for e in read_jsonl(PC5 / "data" / "robust_expected.jsonl")}
     perts = {p["variant_id"]: p for p in read_jsonl(PC5 / "data" / "perturbations.jsonl")}
     rows, results = [], []
-    for attempt, seed in enumerate(SEEDS, start=1):
+    tau = TAU if tau is None else tau
+    for attempt, seed in enumerate(seeds or SEEDS, start=1):
         for task in tasks:
             torch.manual_seed(seed)                               # semilla registrada por intento
-            rt = PerturbedRuntime(retr, gen, pbid, raw, verifier, TAU)   # runtime nuevo: estado inicial
+            rt = PerturbedRuntime(retr, gen, pbid, raw, verifier, tau)   # runtime nuevo: estado inicial
             rt.perturbation = perts.get(task["task_id"])
             r = run_task(task, DeterministicWorkflow(), rt, Limits(), run_label=f"pc5/{label}/a{attempt}")
             r.update(attempt=attempt, seed=seed)
@@ -107,7 +108,7 @@ def summarize(per: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     for cond, d in per.groupby("condition", sort=False):
         by_case = d.groupby("case_id")["task_success"].agg(["sum", "count"])
         ans, abst = d[d.answered], d[d.requires_abstention]
-        sig = d.assign(sig=d.stop_reason + "|" + d.relation.astype(str) + "|" + d.tokens.astype(str))
+        sig = d.assign(sig=d.stop_reason + "|" + d.relation.fillna("-").astype(str) + "|" + d.tokens.astype(str))
         det = sig.groupby("case_id")["sig"].nunique()
         out.append({
             "condicion": cond, "ejecuciones": len(d), "casos": by_case.shape[0],
@@ -149,16 +150,28 @@ def phase_robust(system, stochastic=False):
     print(diff)
 
 
-def phase_transfer(system):
+def phase_ablation(system):
+    """Contexto, no es parte de la evaluación obligatoria: tau = 0 nunca verifica (= relación de A, PC3).
+    Determinista: 1 intento. Los tokens incluyen la señal (que A no paga), así que el costo NO es el de A."""
+    per, results = run_robust(system, label="ablation_tau0", tau=0.0, seeds=[2026])
+    s, cases = summarize(per)
+    save("ablation_tau0", per, results, {"phase": "ablation_tau0", "nota": "tau=0: sin verificación; contexto"})
+    s.to_csv(RES / "ablation_tau0" / "summary.csv")
+    print(s.T.to_string())
+
+
+def phase_transfer(system, posthoc=False):
     retr, analyst, verifier, pbid, raw = system
     graph = json.loads((PC5 / "data" / "citation_graph.json").read_text())
     tasks = read_jsonl(PC5 / "data" / "transfer_tasks.jsonl")
     exp = {e["task_id"]: e for e in read_jsonl(PC5 / "data" / "transfer_expected.jsonl")}
     rows, results = [], []
-    for cfg in ["B", "B+grafo"]:
+    cfgs = ["B+grafo_sin_umbral"] if posthoc else ["B", "B+grafo"]
+    for cfg in cfgs:
         for task in tasks:
             rt = (PerturbedRuntime(retr, analyst, pbid, raw, verifier, TAU) if cfg == "B" else
-                  GraphExpansionRuntime(retr, analyst, pbid, raw, verifier, TAU, graph=graph))
+                  GraphExpansionRuntime(retr, analyst, pbid, raw, verifier, TAU, graph=graph,
+                                        min_score=float("-inf") if posthoc else 2.0))
             r = run_task(task, DeterministicWorkflow(), rt, Limits(), run_label=f"pc5/transfer/{cfg}")
             r["config"] = cfg
             results.append(r)
@@ -181,9 +194,11 @@ def phase_transfer(system):
                                                  relacion_correcta=("relation_correct", "sum"),
                                                  tokens_media=("tokens", "mean"), latencia_ms_media=("latency_ms", "mean"),
                                                  pares_reranker_extra=("reranker_pairs_extra", "mean"))
-    save("transfer", per, results, {"phase": "transfer", "graph_source": graph["source"],
+    name = "transfer_posthoc_sin_umbral" if posthoc else "transfer"
+    save(name, per, results, {"phase": name, "nota": ("EXPLORATORIO post-hoc: se quitó la compuerta del "
+                              "Cross-Encoder después de ver el piloto" if posthoc else "protocolo declarado"), "graph_source": graph["source"],
                                     "graph_retrieved_at": graph["retrieved_at"], "graph_edges": len(graph["edges_citing_to_cited"])})
-    summ.to_csv(RES / "transfer" / "summary.csv")
+    summ.to_csv(RES / name / "summary.csv")
     print(summ.to_string())
 
 
@@ -212,6 +227,13 @@ def phase_demo(system, tid):
 if __name__ == "__main__":
     t0 = time.time()
     phase = sys.argv[1]
+    if phase == "summarize":          # recalcula resúmenes desde per_run.csv, sin volver a ejecutar
+        name = sys.argv[2]
+        s, cases = summarize(pd.read_csv(RES / name / "per_run.csv"))
+        s.to_csv(RES / name / "summary.csv")
+        cases.to_csv(RES / name / "exitos_por_caso.csv")
+        print(s.T.to_string())
+        sys.exit(0)
     system = load_system()
     if phase == "robust":
         phase_robust(system)
@@ -219,6 +241,10 @@ if __name__ == "__main__":
         phase_robust(system, stochastic=True)
     elif phase == "transfer":
         phase_transfer(system)
+    elif phase == "ablation":
+        phase_ablation(system)
+    elif phase == "transfer_posthoc":
+        phase_transfer(system, posthoc=True)
     else:
         phase_demo(system, sys.argv[2])
     print(f"[{phase}] {time.time() - t0:.0f} s")

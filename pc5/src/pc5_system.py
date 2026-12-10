@@ -57,8 +57,9 @@ class PerturbedRuntime(AdaptiveVerificationRuntime):
 class GraphExpansionRuntime(AdaptiveVerificationRuntime):
     """B + expansión de evidencia por el grafo de citas (transferencia)."""
 
-    def __init__(self, *a, graph: dict, **kw):
+    def __init__(self, *a, graph: dict, min_score: float = EVIDENCE_SCORE_THRESHOLD, **kw):
         super().__init__(*a, **kw)
+        self.min_score = min_score          # protocolo: 2,0. Post-hoc exploratorio: -inf (sin compuerta)
         self.neighbors: dict[str, set] = {}
         for citing, cited in graph["edges_citing_to_cited"]:
             self.neighbors.setdefault(citing, set()).add(cited)
@@ -85,7 +86,7 @@ class GraphExpansionRuntime(AdaptiveVerificationRuntime):
             if c not in best or s > best[c][1]:
                 best[c] = (pid, float(s))
         ranked = sorted(best.items(), key=lambda kv: (-kv[1][1], kv[0]))
-        added = [(c, pid, s) for c, (pid, s) in ranked if s >= EVIDENCE_SCORE_THRESHOLD][:GRAPH_MAX_NEIGHBORS]
+        added = [(c, pid, s) for c, (pid, s) in ranked if s >= self.min_score][:GRAPH_MAX_NEIGHBORS]
         new = [_passage_record(pid, self.passages_by_id) for _, pid, _ in added]
         merged = (passages[:GRAPH_INSERT_AT] + json.loads(json.dumps(new, default=str)) + passages[GRAPH_INSERT_AT:])[:12]
         obs.data = {**obs.data, "passages": merged}
